@@ -120,7 +120,7 @@ class Admin(commands.Cog):
                     try:
                         await self.bot.reload_extension(module)
                     except commands.ExtensionNotLoaded:
-                        self.bot.load_extension(module)
+                        await self.bot.load_extension(module)
                     results.append((True, module))
                 except:
                     results.append((False, module))
@@ -137,7 +137,7 @@ class Admin(commands.Cog):
         await ctx.send(message)
 
     @commands.command(name="sql", description="Run some sql")
-    async def sql(self, ctx, *, code: codeblocks.codeblock_converter):
+    async def sql(self, ctx, *, code: codeblocks.Codeblock):
         _, query = code
 
         execute = query.count(";") > 1

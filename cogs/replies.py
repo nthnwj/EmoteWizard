@@ -72,7 +72,7 @@ class Replies(commands.Cog):
                 message.author.id,
                 emoji.id,
                 message.author.display_avatar.url,
-                datetime.datetime.utcnow()
+                datetime.datetime.now(datetime.timezone.utc)
             )
 
             # Update cache
@@ -80,7 +80,7 @@ class Replies(commands.Cog):
                 "user_id": ctx.author.id,
                 "emoji_id": emoji.id,
                 "avatar_url": message.author.display_avatar.url,
-                "last_used": datetime.datetime.utcnow()
+                "last_used": datetime.datetime.now(datetime.timezone.utc)
             }
 
         # Otherwise just fetch the emoji and update the row
@@ -92,10 +92,10 @@ class Replies(commands.Cog):
                        SET last_used=$1
                        WHERE avatar_emojis.user_id=$2;
                     """
-            await self.bot.db.execute(query, datetime.datetime.utcnow(), message.author.id)
+            await self.bot.db.execute(query, datetime.datetime.now(datetime.timezone.utc), message.author.id)
 
             # Update cache
-            self.bot.avatar_emojis[message.author.id]["last_used"] = datetime.datetime.utcnow()
+            self.bot.avatar_emojis[message.author.id]["last_used"] = datetime.datetime.now(datetime.timezone.utc)
 
         # Prepare content
         reply = faked.Reply(bot=self.bot, quote=message, emoji=emoji, mention=mention)

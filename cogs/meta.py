@@ -83,7 +83,7 @@ class Meta(commands.Cog):
 
     @commands.command(name="uptime", description="Check my uptime")
     async def uptime(self, ctx):
-        delta = datetime.datetime.utcnow()-self.bot.uptime
+        delta = datetime.datetime.now(datetime.timezone.utc)-self.bot.uptime
         await ctx.send(f"I started up {humanize.naturaldelta(delta)} ago")
 
     @commands.group(name="prefix", description="Manage custom prefixes", invoke_without_command=True)

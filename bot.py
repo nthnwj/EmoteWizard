@@ -78,7 +78,7 @@ class EmoteWizard(commands.Bot):
         )
 
     async def setup_hook(self):
-        self.uptime = datetime.datetime.utcnow()
+        self.uptime = datetime.datetime.now(datetime.timezone.utc)
         self.prefixes = config.Config("prefixes.json")
         self.faked_messages = {}
 
@@ -145,7 +145,7 @@ class EmoteWizard(commands.Bot):
     async def on_ready(self):
         logging.info(f"Logged in as {self.user.name} - {self.user.id}")
         self.guild = self.get_guild(self.config.guild)
-        self.console = bot.get_channel(self.config.console)
+        self.console = self.get_channel(self.config.console)
 
     def get_guild_prefix(self, guild):
         return self.prefixes.get(guild.id, [self.user.mention])[0]
@@ -157,8 +157,8 @@ class EmoteWizard(commands.Bot):
         replaced = content
 
         # Look for 'emojis' in the message
-        emojis = re.finditer("\;[^;]+\;", content)
-        possible_emojis = re.finditer("\:\w+:", content)
+        emojis = re.finditer(r"\;[^;]+\;", content)
+        possible_emojis = re.finditer(r"\:\w+:", content)
 
         # Iter through the found emois name
         found = []
@@ -174,7 +174,7 @@ class EmoteWizard(commands.Bot):
         for name in possible_emojis:
             emoji = discord.utils.get(self.emojis, name=name.group(0).replace(":", ""))
             span = name.span(0)
-            full_emoji = re.search(".*<a?", content[:span[0]]) and re.search("\d+>.*", content[span[1]+1:])
+            full_emoji = re.search(r".*<a?", content[:span[0]]) and re.search(r"\d+>.*", content[span[1]+1:])
             if emoji and str(emoji) not in found and not full_emoji:
                 replaced = replaced.replace(name.group(0), str(emoji))
                 found.append(str(emoji))
